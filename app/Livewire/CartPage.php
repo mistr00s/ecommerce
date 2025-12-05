@@ -6,7 +6,7 @@ use Livewire\Attributes\Title;
 use Livewire\Component;
 use App\Helpers\CartManagement;
 
-#[Title('Cart- DCodeMania')]
+#[Title('Cart')]
 class CartPage extends Component
 {
     public $cart_items = [];

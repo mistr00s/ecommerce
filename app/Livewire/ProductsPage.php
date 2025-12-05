@@ -13,7 +13,7 @@ use Livewire\Component;
 use Livewire\WithPagination;
 use Livewire\Attributes\Url;
 
-#[Title('Products - DCodeMania')]
+#[Title('Products')]
 class ProductsPage extends Component
 {
   
@@ -32,7 +32,7 @@ class ProductsPage extends Component
     public $on_sale;
 
     #[Url]
-    public $price_range = 300000;
+    public $price_range = 5000;
 
     #[Url]
     public $sort = 'latest';

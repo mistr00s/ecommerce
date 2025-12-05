@@ -4,9 +4,9 @@
       <div class="flex flex-wrap mb-24 -mx-3">
         <div class="w-full pr-2 lg:w-1/4 lg:block">
           <div class="p-4 mb-5 bg-white border border-gray-200 dark:border-gray-900 dark:bg-gray-900">
-            <h2 class="text-2xl font-bold dark:text-gray-400"> Categories</h2>
+            <h2 class="text-2xl font-bold dark:text-gray-400"> Art Styles</h2>
            
-            <div class="w-16 pb-2 mb-6 border-b border-rose-600 dark:border-gray-400"></div>
+            <div class="w-16 pb-2 mb-6 border-b border-orange-600 dark:border-gray-400"></div>
             <ul>
               @foreach($categories as $category)
                     <li class="mb-4" wire:key="{{$category->id }}">
@@ -20,8 +20,8 @@
 
           </div>
           <div class="p-4 mb-5 bg-white border border-gray-200 dark:bg-gray-900 dark:border-gray-900">
-            <h2 class="text-2xl font-bold dark:text-gray-400">Brand</h2>
-            <div class="w-16 pb-2 mb-6 border-b border-rose-600 dark:border-gray-400"></div>
+            <h2 class="text-2xl font-bold dark:text-gray-400">Featured Artists</h2>
+            <div class="w-16 pb-2 mb-6 border-b border-orange-600 dark:border-gray-400"></div>
             <ul>
               @foreach($brands as $brand)
                     <li class="mb-4" wire:key="{{ $brand->id }}">
@@ -35,33 +35,33 @@
             </ul>
           </div>
           <div class="p-4 mb-5 bg-white border border-gray-200 dark:bg-gray-900 dark:border-gray-900">
-            <h2 class="text-2xl font-bold dark:text-gray-400">Product Status</h2>
-            <div class="w-16 pb-2 mb-6 border-b border-rose-600 dark:border-gray-400"></div>
+            <h2 class="text-2xl font-bold dark:text-gray-400">Commission Status</h2>
+            <div class="w-16 pb-2 mb-6 border-b border-orange-600 dark:border-gray-400"></div>
             <ul>
               <li class="mb-4">
                 <label for="featured" class="flex items-center dark:text-gray-300">
                   <input type="checkbox" id="featured" wire:model.live="featured" value="1" class="w-4 h-4 mr-2">
-                  <span class="text-lg dark:text-gray-400">Featured Products</span>
+                  <span class="text-lg dark:text-gray-400">Featured Commissions</span>
                 </label>
               </li>
               <li class="mb-4">
                 <label for="on_sale" class="flex items-center dark:text-gray-300">
                   <input type="checkbox" wire:model.live="on_sale" id="on_sale "value="1"  class="w-4 h-4 mr-2">
-                  <span class="text-lg dark:text-gray-400">On Sale</span>
+                  <span class="text-lg dark:text-gray-400">Limited Time Offers</span>
                 </label>
               </li>
             </ul>
           </div>
 
           <div class="p-4 mb-5 bg-white border border-gray-200 dark:bg-gray-900 dark:border-gray-900">
-            <h2 class="text-2xl font-bold dark:text-gray-400">Price</h2>
-            <div class="w-16 pb-2 mb-6 border-b border-rose-600 dark:border-gray-400"></div>
+            <h2 class="text-2xl font-bold dark:text-gray-400">Commission Price</h2>
+            <div class="w-16 pb-2 mb-6 border-b border-orange-600 dark:border-gray-400"></div>
             <div>
-                <div class = "font-semibold">{{ Number::currency($price_range, 'INR') }}</div>
-              <input type="range" wire:model.live ='price_range' class="w-full h-1 mb-4 bg-blue-100 rounded appearance-none cursor-pointer" max="500000" value="300000" step="1000">
+                <div class = "font-semibold">{{ Number::currency($price_range, 'PHP') }}</div>
+              <input type="range" wire:model.live ='price_range' class="w-full h-1 mb-4 bg-blue-100 rounded appearance-none cursor-pointer" max="5000" value="100" step="10">
               <div class="flex justify-between ">
-                <span class="inline-block text-lg font-bold text-blue-400 ">{{Number::currency(1000,'INR')}}</span>
-                <span class="inline-block text-lg font-bold text-blue-400 ">{{Number::currency(500000,'INR')}}</span>
+                <span class="inline-block text-lg font-bold text-blue-400 ">{{Number::currency(100,'PHP')}}</span>
+                <span class="inline-block text-lg font-bold text-blue-400 ">{{Number::currency(5000,'PHP')}}</span>
               </div>
             </div>
           </div>
@@ -84,7 +84,11 @@
               <div class="border border-gray-300 dark:border-gray-700">
                 <div class="relative bg-gray-200">
                   <a href="/products/{{ $product->slug }}" class="">
-                    <img src="{{ url ('storage', $product->images [0]) }}" alt="{{ $product->name }}" class="object-cover w-full h-56 mx-auto ">
+                    @if(!empty($product->images) && isset($product->images[0]))
+                      <img src="{{ url('storage', $product->images[0]) }}" alt="{{ $product->name }}" class="object-cover w-full h-56 mx-auto ">
+                    @else
+                      <img src="{{ asset('images/placeholder.jpg') }}" alt="{{ $product->name }}" class="object-cover w-full h-56 mx-auto ">
+                    @endif
                   </a>
                 </div>
                 <div class="p-3 ">
@@ -95,7 +99,7 @@
                   </div>
                   <p class="text-lg ">
                     <span class="text-green-600 dark:text-green-600">
-                        {{ Number::currency($product->price, 'INR') }}
+                        {{ Number::currency($product->price, 'PHP') }}
                     </span>
                   </p>
                 </div>

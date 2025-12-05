@@ -8,6 +8,7 @@ use App\Livewire\Auth\ForgotPasswordPage;
 use App\Livewire\Auth\ResetPasswordPage;
 use App\Livewire\MyOrderDetailPage;
 use App\Livewire\MyOrdersPage;
+use App\Livewire\AccountPage;
 use App\Livewire\CheckoutPage;
 use App\Livewire\ProductDetailPage;
 use App\Livewire\CartPage;
@@ -15,6 +16,7 @@ use App\Livewire\ProductsPage;
 use App\Livewire\CategoriesPage;
 use App\Livewire\HomePage;
 use Illuminate\Support\Facades\Route;
+use App\Helpers\CartManagement;
 
 /*
 |--------------------------------------------------------------------------
@@ -28,6 +30,7 @@ Route::get('/products', ProductsPage::class);
 Route::get('/cart', CartPage::class);
 Route::get('/products/{slug}', ProductDetailPage::class);
 Route::get('/checkout', CheckoutPage::class);
+Route::get('/my-account', AccountPage::class);
 Route::get('/my-orders', MyOrdersPage::class);
 Route::get('/my-orders/{order_id}', MyOrderDetailPage::class)->name('my-orders.show');
 Route::get('/success', SuccessPage::class)->name('success');
@@ -43,6 +46,8 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::get('/logout', function () {
         auth()->logout();
+        // Clear cart cookie on logout so guest sees an empty cart
+        CartManagement::clearCartCookie();
         return redirect('/');
     });
 });

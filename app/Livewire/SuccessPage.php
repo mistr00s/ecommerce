@@ -9,7 +9,7 @@ use Livewire\Attributes\Url;
 use Stripe\Stripe;
 use Stripe\Checkout\Session;
 
-#[Title('Sucess-DCodeMania')]
+#[Title('Sucess')]
 class SuccessPage extends Component
 {
     #[Url]

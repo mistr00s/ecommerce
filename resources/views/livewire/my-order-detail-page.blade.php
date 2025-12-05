@@ -170,17 +170,25 @@
             <tr wire:key="{{ $item->id }}">
               <td class="py-4">
                 <div class="flex items-center">
-                  <img class="h-16 w-16 mr-4" src="{{ url('storage', $item->product->images[0]) }}" alt="{{ $item->product->name }}">
+                  @php
+                    $productImages = $item->product->images ?? [];
+                    $firstImage = null;
+                    if (is_array($productImages) && count($productImages) > 0) {
+                        $firstImage = $productImages[0];
+                    }
+                    $imageUrl = $firstImage ? url('storage', $firstImage) : 'https://via.placeholder.com/64';
+                  @endphp
+                  <img class="h-16 w-16 mr-4" src="{{ $imageUrl }}" alt="{{ $item->product->name }}">
                   <span class="font-semibold">{{ $item->product->name }}</span>
                 </div>
               </td>
               <td class="py-4">
-                {{ Number::currency($item->unit_amount, 'INR') }}
+                {{ Number::currency($item->unit_amount, 'PHP') }}
               </td>
               <td class="py-4">
                 <span class="text-center w-8">{{$item->quantity}}</span>
               </td>
-              <td class="py-4">{{ Number::currency($item->total_amount, 'INR') }}</td>
+              <td class="py-4">{{ Number::currency($item->total_amount, 'PHP') }}</td>
             </tr>
 
             @endforeach
@@ -208,20 +216,20 @@
         <h2 class="text-lg font-semibold mb-4">Summary</h2>
         <div class="flex justify-between mb-2">
           <span>Subtotal</span>
-          <span>{{ \Illuminate\Support\Number::currency($order->grand_total, 'INR') }}</span>
+          <span>{{ \Illuminate\Support\Number::currency($order->grand_total, 'PHP') }}</span>
         </div>
         <div class="flex justify-between mb-2">
           <span>Taxes</span>
-          <span>₹0.00</span>
+          <span>₱0.00</span>
         </div>
         <div class="flex justify-between mb-2">
           <span>Shipping</span>
-          <span>₹0.00</span>
+          <span>₱0.00</span>
         </div>
         <hr class="my-2">
         <div class="flex justify-between mb-2">
           <span class="font-semibold">Grand Total</span>
-          <span class="font-semibold"><span class="font-semibold">{{ \Illuminate\Support\Number::currency($order->grand_total, 'INR') }}</span></span>
+          <span class="font-semibold"><span class="font-semibold">{{ \Illuminate\Support\Number::currency($order->grand_total, 'PHP') }}</span></span>
         </div>
 
       </div>

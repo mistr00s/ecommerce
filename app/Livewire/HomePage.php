@@ -6,7 +6,7 @@ use App\Models\Category;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
-#[Title('Home-Page DCodeMania')]
+#[Title('ArtHub - Discover Unique Art Commissions')]
 
 class HomePage extends Component
 {

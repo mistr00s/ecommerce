@@ -36,7 +36,7 @@ class OrdersRelationManager extends RelationManager
                     ->searchable(),
 
                     TextColumn::make('grand_total')
-                    ->money('INR'),
+                    ->money('PHP'),
 
                     TextColumn::make('status')
                     ->badge()
@@ -82,6 +82,10 @@ class OrdersRelationManager extends RelationManager
              ->url(fn ($record) => OrderResource::getUrl('view', ['record' => $record]))
             ->color('info')
             ->icon('heroicon-m-eye'),
+            Action::make('Edit Order')
+                ->url(fn ($record) => OrderResource::getUrl('edit', ['record' => $record]))
+                ->color('primary')
+                ->icon('heroicon-m-pencil'),
              Tables\Actions\DeleteAction::make(),
 ])
             ->bulkActions([

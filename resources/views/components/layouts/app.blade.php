@@ -4,13 +4,13 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <title>{{ $title ?? 'DCodeMania' }}</title>
+        <title>{{ $title ?? 'ArtHub' }}</title>
         @vite(['resources/css/app.css', 'resources/js/app.js'])
 
         @livewireStyles
     </head>
     
-    <body class= "bg-slate-200 dark:bg-slate-700" >
+    <body class= "bg-amber-50 dark:bg-slate-900" >
         
         @livewire('partials.navbar')
         <main>

@@ -37,7 +37,7 @@
           <p class="mb-2 text-sm font-medium leading-5 text-gray-800 dark:text-gray-400 ">
             Total: </p>
           <p class="text-base font-semibold leading-4 text-blue-600 dark:text-gray-400">
-            {{ Number::currency($order->grand_total, 'INR') }}
+            {{ Number::currency($order->grand_total, 'PHP') }}
           </p>
   
         </div>
@@ -56,7 +56,7 @@
             <div class="flex flex-col items-center justify-center w-full pb-4 space-y-4 border-b border-gray-200 dark:border-gray-700">
               <div class="flex justify-between w-full">
                 <p class="text-base leading-4 text-gray-800 dark:text-gray-400">Subtotal</p>
-                <p class="text-base leading-4 text-gray-600 dark:text-gray-400">{{ Number::currency($order->grand_total, 'INR') }}</p>
+                <p class="text-base leading-4 text-gray-600 dark:text-gray-400">{{ Number::currency($order->grand_total, 'PHP') }}</p>
               </div>
               <div class="flex items-center justify-between w-full">
                 <p class="text-base leading-4 text-gray-800 dark:text-gray-400">Discount

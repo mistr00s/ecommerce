@@ -1,6 +1,6 @@
 <div class="w-full max-w-[85rem] py-10 px-4 sm:px-6 lg:px-8 mx-auto">
-	<h1 class="text-2xl font-bold text-gray-800 dark:text-white mb-4">
-		Checkout
+	<h1 class="text-2xl font-bold text-orange-600 dark:text-orange-400 mb-4">
+		Commission Checkout
 	</h1>
 	<form wire:submit.prevent="placeOrder">
 		<div class="grid grid-cols-12 gap-4">
@@ -106,7 +106,7 @@
 						</label>
 					</li>
 					<li>
-						<input wire:model='payment_method' class="hidden peer" id="hosting-big" type="radio" value="stripe">
+						<input wire:model='payment_method' class="hidden peer" id="hosting-big" type="radio" value="stripe" />
 						<label class="inline-flex items-center justify-between w-full p-5 text-gray-500 bg-white border border-gray-200 rounded-lg cursor-pointer dark:hover:text-gray-300 dark:border-gray-700 dark:peer-checked:text-blue-500 peer-checked:border-blue-600 peer-checked:text-blue-600 hover:text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:bg-gray-800 dark:hover:bg-gray-700" for="hosting-big">
 							<div class="block">
 								<div class="w-full text-lg font-semibold">
@@ -118,7 +118,6 @@
 								</path>
 							</svg>
 						</label>
-						</input>
 					</li>
 				</ul>
 				@error('payment_method')
@@ -137,7 +136,7 @@
 						Subtotal
 					</span>
 					<span>
-						{{ Number::currency($grand_total, 'INR') }}
+							{{ Number::currency($grand_total, 'PHP') }}
 					</span>
 				</div>
 				<div class="flex justify-between mb-2 font-bold">
@@ -145,7 +144,7 @@
 						Taxes
 					</span>
 					<span>
-						{{ Number::currency(0, 'INR') }}
+						{{ Number::currency(0, 'PHP') }}
 					</span>
 				</div>
 				<div class="flex justify-between mb-2 font-bold">
@@ -153,7 +152,7 @@
 						Shipping Cost
 					</span>
 					<span>
-						{{ Number::currency(0, 'INR') }}
+						{{ Number::currency(0, 'PHP') }}
 					</span>
 				</div>
 				<hr class="bg-slate-400 my-4 h-1 rounded">
@@ -162,13 +161,13 @@
 						Grand Total
 					</span>
 					<span>
-						{{ Number::currency($grand_total, 'INR') }}
+						{{ Number::currency($grand_total, 'PHP') }}
 					</span>
 				</div>
 				</hr>
 			</div>
-			<button type="submit" class="bg-green-500 mt-4 w-full p-3 rounded-lg text-lg text-white hover:bg-green-600">
-				<span wire:loading.remove>Place Order</span>
+			<button type="submit" class="bg-orange-600 hover:bg-orange-700 mt-4 w-full p-3 rounded-lg text-lg text-white transition">
+				<span wire:loading.remove>Place Commission Order</span>
 				<span wire:loading>Processing...</span>
 			</button>
 			<div class="bg-white mt-4 rounded-xl shadow p-4 sm:p-7 dark:bg-slate-900">
@@ -192,7 +191,7 @@
 								</p>
 							</div>
 							<div class="inline-flex items-center text-base font-semibold text-gray-900 dark:text-white">
-								{{Number::currency($ci['total_amount'], 'INR' )}}			
+								{{Number::currency($ci['total_amount'], 'PHP' )}}			
 							</div>
 						</div>
 					</li>

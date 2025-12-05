@@ -106,9 +106,9 @@ class OrderResource extends Resource
                          'usd' => 'USD',
                          'eur' => 'EUR',
                          'gbp' => 'GBP',
-                            
+                         'php' => 'PHP',
                       ])
-                      ->default('inr')
+                      ->default('php')
                       ->required(),
 
                       Select::make('shipping_method')
@@ -180,7 +180,7 @@ class OrderResource extends Resource
                                     $total += $get("items.{$key}.total_amount");
                                 }
                                 $set('grand_total', $total);
-                                return Number::currency($total, 'INR');
+                                return Number::currency($total, 'PHP');
                             }),
 
                             Hidden::make('grand_total')

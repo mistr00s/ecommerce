@@ -40,7 +40,7 @@ class CategoryResource extends Resource
                     Grid::make()
                         ->schema([
                             TextInput::make('name')
-                                ->required()
+
                                 ->maxLength(255)
                                 ->live(onBlur: true)
                                 ->afterStateUpdated(fn (string $operation, $state, Set $set ) => $operation === 'create' ? $set('slug', Str::slug($state)) : null  ),
@@ -48,7 +48,7 @@ class CategoryResource extends Resource
                             TextInput::make('slug')
                             ->maxLength(255)
                             ->disabled()
-                            ->required()
+
                             ->dehydrated()
                             ->unique(Category::class, 'slug', ignoreRecord: true)    
                             

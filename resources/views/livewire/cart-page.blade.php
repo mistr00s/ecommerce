@@ -1,13 +1,13 @@
 <div class="w-full max-w-[85rem] py-10 px-4 sm:px-6 lg:px-8 mx-auto">
   <div class="container mx-auto px-4">
-    <h1 class="text-2xl font-semibold mb-4">Shopping Cart</h1>
+    <h1 class="text-2xl font-semibold mb-4 text-orange-600">Commission Cart</h1>
     <div class="flex flex-col md:flex-row gap-4">
       <div class="md:w-3/4">
         <div class="bg-white overflow-x-auto rounded-lg shadow-md p-6 mb-4">
           <table class="w-full">
             <thead>
               <tr>
-                <th class="text-left font-semibold">Product</th>
+                <th class="text-left font-semibold">Commission</th>
                 <th class="text-left font-semibold">Price</th>
                 <th class="text-left font-semibold">Quantity</th>
                 <th class="text-left font-semibold">Total</th>
@@ -25,7 +25,7 @@
                   </div>
                 </td>
                 <td class="py-4">
-                   {{ Number::currency($item ['unit_amount'], 'INR') }}
+                   {{ Number::currency($item ['unit_amount'], 'PHP') }}
                 </td>
                 <td class="py-4">
                   <div class="flex items-center">
@@ -35,7 +35,7 @@
                   </div>
                 </td>
                 <td class="py-4">
-                  {{ Number::currency($item ['total_amount'], 'INR') }}
+                  {{ Number::currency($item ['total_amount'], 'PHP') }}
                 </td>
                 <td><button wire:click="removeItem({{ $item['product_id'] }})"
     class="bg-slate-300 border-2 border-slate-400 rounded-lg px-3 py-1 hover:bg-red-500 hover:text-white hover:border-red-700">
@@ -44,7 +44,7 @@
               </tr>
               @empty
                <tr>
-                  <td colspan="5" class="text-center py-4 text-4xl font-semibold text-slate-500">Your cart is empty.</td>
+                  <td colspan="5" class="text-center py-4 text-4xl font-semibold text-slate-500">Your commission cart is empty. Browse commissions to get started!</td>
                </tr>
 
               @endforelse
@@ -59,23 +59,23 @@
           <h2 class="text-lg font-semibold mb-4">Summary</h2>
           <div class="flex justify-between mb-2">
             <span>Subtotal</span>
-            <span> {{ Number::currency($grand_total, 'INR') }}</span>
+            <span> {{ Number::currency($grand_total, 'PHP') }}</span>
           </div>
           <div class="flex justify-between mb-2">
             <span>Taxes</span>
-            <span>{{ Number::currency(0, 'INR') }}</span>
+            <span>{{ Number::currency(0, 'PHP') }}</span>
           </div>
           <div class="flex justify-between mb-2">
             <span>Shipping</span>
-            <span>{{ Number::currency(0, 'INR') }}</span>
+            <span>{{ Number::currency(0, 'PHP') }}</span>
           </div>
           <hr class="my-2">
           <div class="flex justify-between mb-2">
             <span class="font-semibold">Grand  Total</span>
-            <span class="font-semibold">{{ Number::currency($grand_total, 'INR') }}</span>
+            <span class="font-semibold">{{ Number::currency($grand_total, 'PHP') }}</span>
           </div>
             @if($cart_items)
-          <a href="/checkout" class="bg-blue-500 block text-center text-white py-2 px-4 rounded-lg mt-4 w-full">Checkout</a>
+          <a href="/checkout" class="bg-orange-600 hover:bg-orange-700 block text-center text-white py-2 px-4 rounded-lg mt-4 w-full transition">Proceed to Checkout</a>
           @endif
         </div>
       </div>
